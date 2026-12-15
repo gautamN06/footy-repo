@@ -1,40 +1,36 @@
-function Sidebar() {
+
+function Sidebar({ teams = [] }) {
     return (
         <aside className="sidebar">
             <div className="sidebar-section">
-                <h3>Matches</h3>
+                <h3>Squad Management</h3>
 
                 <button className="sidebar-item active">
-                    Today's Matches
+                    Dashboard
                 </button>
 
                 <button className="sidebar-item">
-                    Upcoming
+                    Players
                 </button>
 
                 <button className="sidebar-item">
-                    Results
+                    Lineup Builder
                 </button>
             </div>
 
             <div className="sidebar-section">
                 <h3>My Teams</h3>
 
-                <button className="sidebar-item">
-                    Liverpool
-                </button>
-
-                <button className="sidebar-item">
-                    Barcelona
-                </button>
-
-                <button className="sidebar-item">
-                    + Add Team
-                </button>
+                {teams.map((team) => (
+                    <button className="sidebar-item" key={team.id}>
+                        {team.name}
+                    </button>
+                ))}
             </div>
         </aside>
     );
 }
 
 export default Sidebar;
+
 

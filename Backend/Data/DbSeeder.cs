@@ -6,10 +6,36 @@ public static class DbSeeder
 {
     public static void Seed(FootballDbContext db)
     {
+        // Create teams if they do not already exist.
+        if (!db.Teams.Any(t => t.Name == "Arsenal"))
+        {
+            db.Teams.Add(new Team
+            {
+                Name = "Arsenal",
+                Country = "England"
+            });
+        }
+
+        if (!db.Teams.Any(t => t.Name == "Liverpool"))
+        {
+            db.Teams.Add(new Team
+            {
+                Name = "Liverpool",
+                Country = "England"
+            });
+        }
+
+        // Save teams so they have database IDs.
+        db.SaveChanges();
+
+        // Do not insert duplicate players.
         if (db.Players.Any())
         {
             return;
         }
+
+        var arsenal = db.Teams.Single(t => t.Name == "Arsenal");
+        var liverpool = db.Teams.Single(t => t.Name == "Liverpool");
 
         var players = new List<Player>
         {
@@ -20,7 +46,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "David Raya",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "GK",
                 Age = 30,
                 Nationality = "Spain",
@@ -30,7 +56,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Kepa Arrizabalaga",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "GK",
                 Age = 31,
                 Nationality = "Spain",
@@ -40,7 +66,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Illan Meslier",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "GK",
                 Age = 26,
                 Nationality = "France",
@@ -50,7 +76,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "William Saliba",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CB",
                 Age = 25,
                 Nationality = "France",
@@ -60,7 +86,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Cristhian Mosquera",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CB",
                 Age = 22,
                 Nationality = "Spain",
@@ -70,7 +96,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Ben White",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "RB",
                 Age = 28,
                 Nationality = "England",
@@ -80,7 +106,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Piero Hincapié",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CB",
                 Age = 24,
                 Nationality = "Ecuador",
@@ -90,7 +116,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Gabriel Magalhães",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CB",
                 Age = 28,
                 Nationality = "Brazil",
@@ -100,7 +126,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Jurriën Timber",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "RB",
                 Age = 25,
                 Nationality = "Netherlands",
@@ -110,7 +136,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Ezri Konsa",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CB",
                 Age = 28,
                 Nationality = "England",
@@ -120,7 +146,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Riccardo Calafiori",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "LB",
                 Age = 24,
                 Nationality = "Italy",
@@ -130,7 +156,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Myles Lewis-Skelly",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "LB",
                 Age = 19,
                 Nationality = "England",
@@ -140,7 +166,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Martin Ødegaard",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "AM",
                 Age = 27,
                 Nationality = "Norway",
@@ -150,7 +176,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Eberechi Eze",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "AM",
                 Age = 28,
                 Nationality = "England",
@@ -160,7 +186,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Mikel Merino",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CM",
                 Age = 30,
                 Nationality = "Spain",
@@ -170,7 +196,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Martin Zubimendi",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "DM",
                 Age = 27,
                 Nationality = "Spain",
@@ -180,7 +206,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Bruno Guimarães",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "CM",
                 Age = 28,
                 Nationality = "Brazil",
@@ -190,7 +216,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Declan Rice",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "DM",
                 Age = 27,
                 Nationality = "England",
@@ -200,7 +226,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Max Dowman",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "AM",
                 Age = 16,
                 Nationality = "England",
@@ -210,7 +236,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Bukayo Saka",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "RW",
                 Age = 25,
                 Nationality = "England",
@@ -220,7 +246,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Gabriel Jesus",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "ST",
                 Age = 29,
                 Nationality = "Brazil",
@@ -230,7 +256,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Gabriel Martinelli",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "LW",
                 Age = 25,
                 Nationality = "Brazil",
@@ -240,7 +266,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Viktor Gyökeres",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "ST",
                 Age = 28,
                 Nationality = "Sweden",
@@ -250,7 +276,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Christos Tzolis",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "LW",
                 Age = 24,
                 Nationality = "Greece",
@@ -260,7 +286,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Noni Madueke",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "RW",
                 Age = 24,
                 Nationality = "England",
@@ -270,7 +296,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Kai Havertz",
-                Team = "Arsenal",
+                TeamId = arsenal.Id,
                 Position = "ST",
                 Age = 27,
                 Nationality = "Germany",
@@ -285,7 +311,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Alisson Becker",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "GK",
                 Age = 33,
                 Nationality = "Brazil",
@@ -295,7 +321,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Giorgi Mamardashvili",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "GK",
                 Age = 25,
                 Nationality = "Georgia",
@@ -305,7 +331,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Freddie Woodman",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "GK",
                 Age = 29,
                 Nationality = "England",
@@ -315,7 +341,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Vítězslav Jaroš",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "GK",
                 Age = 25,
                 Nationality = "Czech Republic",
@@ -325,7 +351,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Joe Gomez",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CB",
                 Age = 29,
                 Nationality = "England",
@@ -335,7 +361,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Virgil van Dijk",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CB",
                 Age = 35,
                 Nationality = "Netherlands",
@@ -345,7 +371,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Jérémy Jacquet",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CB",
                 Age = 21,
                 Nationality = "France",
@@ -355,7 +381,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Milos Kerkez",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "LB",
                 Age = 22,
                 Nationality = "Hungary",
@@ -365,7 +391,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Conor Bradley",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "RB",
                 Age = 23,
                 Nationality = "Northern Ireland",
@@ -375,7 +401,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Giovanni Leoni",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CB",
                 Age = 19,
                 Nationality = "Italy",
@@ -385,7 +411,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Kostas Tsimikas",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "LB",
                 Age = 30,
                 Nationality = "Greece",
@@ -395,7 +421,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Jeremie Frimpong",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "RB",
                 Age = 25,
                 Nationality = "Netherlands",
@@ -405,7 +431,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Ronald Araújo",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CB",
                 Age = 27,
                 Nationality = "Uruguay",
@@ -415,7 +441,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Luke Chambers",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "LB",
                 Age = 22,
                 Nationality = "England",
@@ -425,7 +451,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Isaac Mabaya",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "RB",
                 Age = 21,
                 Nationality = "England",
@@ -435,7 +461,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Florian Wirtz",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "AM",
                 Age = 23,
                 Nationality = "Germany",
@@ -445,7 +471,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Dominik Szoboszlai",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "AM",
                 Age = 25,
                 Nationality = "Hungary",
@@ -455,7 +481,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Alexis Mac Allister",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CM",
                 Age = 27,
                 Nationality = "Argentina",
@@ -465,7 +491,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Ryan Gravenberch",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CM",
                 Age = 24,
                 Nationality = "Netherlands",
@@ -475,7 +501,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "James McConnell",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "CM",
                 Age = 21,
                 Nationality = "England",
@@ -485,7 +511,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Wataru Endo",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "DM",
                 Age = 33,
                 Nationality = "Japan",
@@ -495,7 +521,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Alexander Isak",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "ST",
                 Age = 26,
                 Nationality = "Sweden",
@@ -505,7 +531,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Cody Gakpo",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "LW",
                 Age = 27,
                 Nationality = "Netherlands",
@@ -515,7 +541,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Hugo Ekitiké",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "ST",
                 Age = 24,
                 Nationality = "France",
@@ -525,7 +551,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Bradley Barcola",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "LW",
                 Age = 24,
                 Nationality = "France",
@@ -535,7 +561,7 @@ public static class DbSeeder
             new Player
             {
                 Name = "Federico Chiesa",
-                Team = "Liverpool",
+                TeamId = liverpool.Id,
                 Position = "RW",
                 Age = 28,
                 Nationality = "Italy",

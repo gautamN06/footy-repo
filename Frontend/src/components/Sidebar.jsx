@@ -1,32 +1,37 @@
+const VIEWS = [
+    { id: "dashboard", label: "Dashboard" },
+    { id: "players", label: "Players" },
+    { id: "lineup", label: "Lineup Builder" },
+];
 
-function Sidebar({ teams = [], onSelectTeam }) {
+function Sidebar({ teams = [], view, onChangeView, onSelectTeam }) {
     return (
         <aside className="sidebar">
             <div className="sidebar-section">
                 <h3>Squad Management</h3>
 
-                <button className="sidebar-item active">
-                    Dashboard
-                </button>
-
-                <button className="sidebar-item">
-                    Players
-                </button>
-
-                <button className="sidebar-item">
-                    Lineup Builder
-                </button>
-
+                {VIEWS.map((item) => (
+                    <button
+                        className={`sidebar-item ${view === item.id ? "active" : ""}`}
+                        key={item.id}
+                        onClick={() => onChangeView(item.id)}
+                    >
+                        {item.label}
+                    </button>
+                ))}
             </div>
 
             <div className="sidebar-section">
                 <h3>My Teams</h3>
 
                 {teams.map((team) => (
-                    <button 
-                    className="sidebar-item" 
-                    key={team.id}
-                    onClick={() => onSelectTeam(team)}
+                    <button
+                        className="sidebar-item"
+                        key={team.id}
+                        onClick={() => {
+                            onSelectTeam(team);
+                            onChangeView("dashboard");
+                        }}
                     >
                         {team.name}
                     </button>
@@ -37,5 +42,4 @@ function Sidebar({ teams = [], onSelectTeam }) {
 }
 
 export default Sidebar;
-
 

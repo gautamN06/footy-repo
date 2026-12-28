@@ -15,6 +15,7 @@ function App() {
     const [teams, setTeams] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [view, setView] = useState("dashboard");
 
     useEffect(() => {
         async function loadTeams() {
@@ -52,54 +53,64 @@ function App() {
             <NavigationBar />
 
             <div className="app-body">
-                <Sidebar teams={teams} onSelectTeam={setSelectedTeam} />
+                <Sidebar
+                    teams={teams}
+                    view={view}
+                    onChangeView={setView}
+                    onSelectTeam={setSelectedTeam}
+                />
+                {view === "dashboard" && (
+                    <>
+                        <main className="main-content">
+                            <h1>Footy Dashboard</h1>
+                            <p>Your football squad management workspace.</p>
 
-                <main className="main-content">
-                    <h1>Footy Dashboard</h1>
-                    <p>Your football squad management workspace.</p>
+                            <h2>My Teams</h2>
 
-                    <h2>My Teams</h2>
+                            {loading && <p>Loading teams...</p>}
 
-                    {loading && <p>Loading teams...</p>}
+                            {error && <p className="error">{error}</p>}
 
-                    {error && <p className="error">{error}</p>}
+                            {!loading && !error && teams.length === 0 && (
+                                <p>No teams found.</p>
+                            )}
 
-                    {!loading && !error && teams.length === 0 && (
-                        <p>No teams found.</p>
-                    )}
-
-                    <div className="team-list">
-                        {teams.map((team) => (
-                            <div className="team-card" key={team.id}>
-                                <h3>{team.name}</h3>
-                                <p>{team.country}</p>
-                                <p>{team.playerCount} players</p>
+                            <div className="team-list">
+                                {teams.map((team) => (
+                                    <div className="team-card" key={team.id}>
+                                        <h3>{team.name}</h3>
+                                        <p>{team.country}</p>
+                                        <p>{team.playerCount} players</p>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                    {selectedTeam && (
-                        <>
-                            <h2>{selectedTeam.name} squad</h2>
-                            {POSITION_GROUPS.map((group) => (
-                                <section key={group.label}>
-                                    <h3>{group.label}</h3>
-                                    <ul className="squad-list">
-                                        {squad
-                                            .filter((p) => group.positions.includes(p.position))
-                                            .sort((a, b) => a.shirtNumber - b.shirtNumber)
-                                            .map((p) => (
-                                                <li key={p.id}>
-                                                    <span className="number">{p.shirtNumber}</span>
-                                                    <span>{p.name}</span>
-                                                    <span className="position">{p.position}</span>
-                                                </li>
-                                            ))}
-                                    </ul>
-                                </section>
-                            ))}
-                        </>
-                    )}
-                </main>
+                            {selectedTeam && (
+                                <>
+                                    <h2>{selectedTeam.name} squad</h2>
+                                    {POSITION_GROUPS.map((group) => (
+                                        <section key={group.label}>
+                                            <h3>{group.label}</h3>
+                                            <ul className="squad-list">
+                                                {squad
+                                                    .filter((p) => group.positions.includes(p.position))
+                                                    .sort((a, b) => a.shirtNumber - b.shirtNumber)
+                                                    .map((p) => (
+                                                        <li key={p.id}>
+                                                            <span className="number">{p.shirtNumber}</span>
+                                                            <span>{p.name}</span>
+                                                            <span className="position">{p.position}</span>
+                                                        </li>
+                                                    ))}
+                                            </ul>
+                                        </section>
+                                    ))}
+                                </>
+                            )}
+                        </main>
+                    </>
+                )}
+                {view === "players" && <h1>Players</h1>}
+                {view === "lineup" && <h1>Lineup Builder</h1>}
             </div>
         </div>
     );

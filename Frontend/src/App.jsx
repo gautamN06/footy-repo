@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import Sidebar from "./components/Sidebar";
 import { getTeams, getPlayers } from "./services/api";
 import PlayerSearch from "./components/PlayerSearch";
+import LineupBuilder from "./components/LineupBuilder";
 
 const POSITION_GROUPS = [
     { label: "Goalkeepers", positions: ["GK"] },
@@ -110,7 +110,7 @@ function App() {
                         </>
                     )}
                     {view === "players" && <PlayerSearch />}
-                    {view === "lineup" && <h1>Lineup Builder</h1>}
+                    {view === "lineup" && <LineupBuilder teams={teams}/>}
                 </main>
             </div>
         </div>

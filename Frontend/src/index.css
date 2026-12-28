@@ -168,3 +168,47 @@ input.search {
     color: white;
     font-size: 14px;
 }
+
+select {
+    padding: 8px;
+    background: var(--card);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.pitch {
+    max-width: 720px;
+    margin-top: 16px;
+    padding: 24px 12px;
+    background: #14532d;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.pitch-row { display: flex; justify-content: space-around; gap: 8px; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; }
+.slot select { width: 140px; max-width: 100%; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.controls button { padding: 8px 14px; background: var(--card); color: white; border: 1px solid var(--border); border-radius: 8px; }
+
+.pitch { display: block; position: relative; height: 680px; padding: 0; }
+.slot { position: absolute; transform: translate(-50%, -50%); gap: 4px; }
+.slot select { width: 110px; font-size: 12px; padding: 4px; }
+
+.token {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: white;
+    color: #14532d;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+.token:active { cursor: grabbing; }

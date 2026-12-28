@@ -4,6 +4,13 @@ import NavigationBar from "./components/NavigationBar";
 import Sidebar from "./components/Sidebar";
 import { getTeams, getPlayers } from "./services/api";
 
+const POSITION_GROUPS = [
+    { label: "Goalkeepers", positions: ["GK"] },
+    { label: "Defenders", positions: ["CB", "LB", "RB"] },
+    { label: "Midfielders", positions: ["DM", "CM", "AM"] },
+    { label: "Attackers", positions: ["LW", "RW", "ST"] },
+];
+
 function App() {
     const [teams, setTeams] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -27,7 +34,7 @@ function App() {
     const [selectedTeam, setSelectedTeam] = useState(null);
     const [players, setPlayers] = useState([]);
 
-    useEffect(()=> {
+    useEffect(() => {
         if (!selectedTeam) return;
         let ignore = false;
 
@@ -45,7 +52,7 @@ function App() {
             <NavigationBar />
 
             <div className="app-body">
-                <Sidebar teams={teams} onSelectTeam={setSelectedTeam}/>
+                <Sidebar teams={teams} onSelectTeam={setSelectedTeam} />
 
                 <main className="main-content">
                     <h1>Footy Dashboard</h1>
@@ -73,15 +80,23 @@ function App() {
                     {selectedTeam && (
                         <>
                             <h2>{selectedTeam.name} squad</h2>
-                            <u1 className="squad-list">
-                                {squad.map((p) => (
-                                    <li key={p.id}>
-                                        <span className="number">{p.shirtNumber}</span> 
-                                        <span>{p.name}</span>
-                                        <span className="position">{p.position}</span>
-                                    </li>
-                                ))}
-                            </u1>
+                            {POSITION_GROUPS.map((group) => (
+                                <section key={group.label}>
+                                    <h3>{group.label}</h3>
+                                    <ul className="squad-list">
+                                        {squad
+                                            .filter((p) => group.positions.includes(p.position))
+                                            .sort((a, b) => a.shirtNumber - b.shirtNumber)
+                                            .map((p) => (
+                                                <li key={p.id}>
+                                                    <span className="number">{p.shirtNumber}</span>
+                                                    <span>{p.name}</span>
+                                                    <span className="position">{p.position}</span>
+                                                </li>
+                                            ))}
+                                    </ul>
+                                </section>
+                            ))}
                         </>
                     )}
                 </main>

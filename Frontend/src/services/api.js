@@ -23,3 +23,15 @@ export async function getPlayers(teamId) {
 
     return data.players;
 }
+
+export async function searchPlayers(name) {
+    const response = await fetch(
+        `${API_BASE_URL}/players/search?name=${encodeURIComponent(name)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Search failed");
+    }
+
+    return response.json();
+}

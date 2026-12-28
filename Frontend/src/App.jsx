@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import Sidebar from "./components/Sidebar";
 import { getTeams, getPlayers } from "./services/api";
+import PlayerSearch from "./components/PlayerSearch";
 
 const POSITION_GROUPS = [
     { label: "Goalkeepers", positions: ["GK"] },
@@ -59,9 +60,9 @@ function App() {
                     onChangeView={setView}
                     onSelectTeam={setSelectedTeam}
                 />
-                {view === "dashboard" && (
-                    <>
-                        <main className="main-content">
+                <main className="main-content">
+                    {view === "dashboard" && (
+                        <>
                             <h1>Footy Dashboard</h1>
                             <p>Your football squad management workspace.</p>
 
@@ -106,11 +107,11 @@ function App() {
                                     ))}
                                 </>
                             )}
-                        </main>
-                    </>
-                )}
-                {view === "players" && <h1>Players</h1>}
-                {view === "lineup" && <h1>Lineup Builder</h1>}
+                        </>
+                    )}
+                    {view === "players" && <PlayerSearch />}
+                    {view === "lineup" && <h1>Lineup Builder</h1>}
+                </main>
             </div>
         </div>
     );

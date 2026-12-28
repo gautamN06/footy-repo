@@ -1,7 +1,7 @@
 function NavigationBar() {
     return (
         <header className="navbar">
-            <div className="logo">Liverpool</div>
+            <div className="logo">Footy</div>
 
             <nav className="nav-links">
                 <button className="nav-link active">Matches</button>

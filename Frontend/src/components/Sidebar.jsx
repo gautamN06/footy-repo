@@ -1,5 +1,5 @@
 
-function Sidebar({ teams = [] }) {
+function Sidebar({ teams = [], onSelectTeam }) {
     return (
         <aside className="sidebar">
             <div className="sidebar-section">
@@ -16,13 +16,18 @@ function Sidebar({ teams = [] }) {
                 <button className="sidebar-item">
                     Lineup Builder
                 </button>
+
             </div>
 
             <div className="sidebar-section">
                 <h3>My Teams</h3>
 
                 {teams.map((team) => (
-                    <button className="sidebar-item" key={team.id}>
+                    <button 
+                    className="sidebar-item" 
+                    key={team.id}
+                    onClick={() => onSelectTeam(team)}
+                    >
                         {team.name}
                     </button>
                 ))}

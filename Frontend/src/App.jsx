@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import Sidebar from "./components/Sidebar";
-import { getTeams } from "./services/api";
+import { getTeams, getPlayers } from "./services/api";
 
 function App() {
     const [teams, setTeams] = useState([]);
@@ -24,12 +24,28 @@ function App() {
         loadTeams();
     }, []);
 
+    const [selectedTeam, setSelectedTeam] = useState(null);
+    const [players, setPlayers] = useState([]);
+
+    useEffect(()=> {
+        if (!selectedTeam) return;
+        let ignore = false;
+
+        getPlayers(selectedTeam.id)
+            .then((data) => { if (!ignore) setPlayers(data); })
+            .catch((err) => { if (!ignore) setError(err.message); });
+
+        return () => { ignore = true; };
+    }, [selectedTeam]);
+
+    const squad = players.filter((p) => p.teamId === selectedTeam?.id)
+
     return (
         <div className="app">
             <NavigationBar />
 
             <div className="app-body">
-                <Sidebar teams={teams} />
+                <Sidebar teams={teams} onSelectTeam={setSelectedTeam}/>
 
                 <main className="main-content">
                     <h1>Footy Dashboard</h1>
@@ -54,6 +70,20 @@ function App() {
                             </div>
                         ))}
                     </div>
+                    {selectedTeam && (
+                        <>
+                            <h2>{selectedTeam.name} squad</h2>
+                            <u1 className="squad-list">
+                                {squad.map((p) => (
+                                    <li key={p.id}>
+                                        <span className="number">{p.shirtNumber}</span> 
+                                        <span>{p.name}</span>
+                                        <span className="position">{p.position}</span>
+                                    </li>
+                                ))}
+                            </u1>
+                        </>
+                    )}
                 </main>
             </div>
         </div>

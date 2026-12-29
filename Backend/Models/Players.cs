@@ -20,4 +20,6 @@ public class Player
 
     // Navigation property
     public Team? Team { get; set; }
+
+    public string? PhotoUrl { get; set; }
 }

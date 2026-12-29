@@ -1,3 +1,5 @@
+using System.Security.Cryptography.X509Certificates;
+
 namespace Backend.DTOs;
 
 public record PlayerResponseDto(
@@ -8,6 +10,7 @@ public record PlayerResponseDto(
     string Nationality,
     int ShirtNumber,
     int TeamId,
-    string TeamName
+    string TeamName,
+    string? PhotoUrl 
 );
 

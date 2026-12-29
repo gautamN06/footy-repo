@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { getPlayers, getLineups, saveLineup, deleteLineup } from "../services/api";
-import PlayerPhoto from "./PlayerPhoto";
 
 // [position, x%, y%]  (y = 0 is the attacking end)
 const FORMATIONS = {
@@ -200,11 +199,9 @@ function LineupBuilder({ teams }) {
                                 onPointerMove={(e) => drag(e, index)}
                             >
                                 {selected
-                                    ? <PlayerPhoto
-                                        name={selected.name}
-                                        team={selected.teamName}
-                                        fallback={selected.shirtNumber}
-                                    />
+                                    ? selected.photoUrl
+                                        ? <img src={selected.photoUrl} alt={selected.name} draggable="false" />
+                                        : selected.shirtNumber
                                     : role}
                             </div>
 

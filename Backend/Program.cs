@@ -45,6 +45,7 @@ app.UseCors("ReactFrontend");
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapPhotoSync();
 
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<FootballDbContext>();

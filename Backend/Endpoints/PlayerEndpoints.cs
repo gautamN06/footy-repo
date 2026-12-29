@@ -53,7 +53,8 @@ public static class PlayerEndpoints
                     p.Nationality,
                     p.ShirtNumber,
                     p.TeamId,
-                    p.Team!.Name
+                    p.Team!.Name,
+                    p.PhotoUrl
                 ))
                 .ToListAsync();
 
@@ -86,7 +87,8 @@ public static class PlayerEndpoints
                 player.Nationality,
                 player.ShirtNumber,
                 player.TeamId,
-                player.Team!.Name
+                player.Team!.Name,
+                player.PhotoUrl
             ));
         });
 
@@ -112,7 +114,8 @@ public static class PlayerEndpoints
                 p.Nationality,
                 p.ShirtNumber,
                 p.TeamId,
-                p.Team!.Name
+                p.Team!.Name,
+                p.PhotoUrl
             )));
         });
 

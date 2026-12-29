@@ -56,3 +56,10 @@ export async function deleteLineup(id) {
     const response = await fetch(`${API_BASE_URL}/lineups/${id}`, { method: "DELETE" });
     if (!response.ok) throw new Error("Could not delete lineup");
 }
+
+export async function getAllPlayers() {
+    const response = await fetch(`${API_BASE_URL}/players?pageSize=100`);
+    if (!response.ok) throw new Error("Failed to fetch players");
+    const data = await response.json();
+    return data.players;
+}

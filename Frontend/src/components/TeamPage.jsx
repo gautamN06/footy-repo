@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPlayers } from "../services/api";
 import TeamBadge from "./TeamBadge";
+import Schedule from "./Schedule";
 
 const POSITION_GROUPS = [
     { label: "Goalkeepers", positions: ["GK"] },
@@ -32,6 +33,7 @@ function TeamPage({ team }) {
                     <p>{team.country}</p>
                 </div>
             </header>
+            <Schedule team={team.name} />
             {error && <p className="error">{error}</p>}
 
             {POSITION_GROUPS.map((group) => (

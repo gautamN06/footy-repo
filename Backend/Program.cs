@@ -38,6 +38,8 @@ if (!string.IsNullOrWhiteSpace(password))
 builder.Services.AddDbContext<FootballDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddMemoryCache();
+
 var app = builder.Build();
 
 app.UseCors("ReactFrontend");
@@ -46,6 +48,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapPhotoSync();
+    app.MapMatchEndpoints();
 
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<FootballDbContext>();

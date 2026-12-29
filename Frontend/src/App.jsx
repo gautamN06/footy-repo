@@ -6,6 +6,7 @@ import LineupBuilder from "./components/LineupBuilder";
 import TeamBadge from "./components/TeamBadge";
 import TeamPage from "./components/TeamPage";
 import { getTeams } from "./services/api";
+import Schedule from "./components/Schedule";
 
 function App() {
     const [teams, setTeams] = useState([]);

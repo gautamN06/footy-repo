@@ -42,5 +42,15 @@ public static class LineupEndpoints
 
             return Results.Created($"/api/lineups/{lineup.Id}", lineup);
         });
+
+        group.MapDelete("/{id:int}", async (int id, FootballDbContext db) =>
+        {
+            var lineup = await db.Lineups.FindAsync(id);
+            if (lineup == null) return Results.NotFound();
+
+            db.Lineups.Remove(lineup);
+            await db.SaveChangesAsync();
+            return Results.NoContent();
+        });
     }
 }

@@ -51,3 +51,8 @@ export async function saveLineup(lineup) {
     if (!response.ok) throw new Error("Could not save lineup");
     return response.json();
 }
+
+export async function deleteLineup(id) {
+    const response = await fetch(`${API_BASE_URL}/lineups/${id}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("Could not delete lineup");
+}

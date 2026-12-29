@@ -212,3 +212,30 @@ select {
     touch-action: none;
 }
 .token:active { cursor: grabbing; }
+
+.lineup { max-width: 640px; margin: 0 auto; }
+
+.pitch {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    background: repeating-linear-gradient(#1f7a3f 0 10%, #1b6e38 10% 20%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.markings { position: absolute; inset: 14px; border: 2px solid #ffffff55; pointer-events: none; }
+.markings div { position: absolute; border: 2px solid #ffffff55; }
+.markings .halfway { top: 50%; left: 0; right: 0; border-width: 2px 0 0; }
+.markings .circle { top: 50%; left: 50%; width: 26%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.markings .box { left: 22%; width: 56%; height: 15%; }
+.markings .top { top: 0; border-top: 0; }
+.markings .bottom { bottom: 0; border-bottom: 0; }
+
+.token {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 6px 12px #0008;
+}
+
+.slot select { background: #000a; border: 0; border-radius: 999px; text-align: center; }

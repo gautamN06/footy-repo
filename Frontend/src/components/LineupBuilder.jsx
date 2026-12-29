@@ -1,20 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { getPlayers, getLineups, saveLineup } from "../services/api";
+import { getPlayers, getLineups, saveLineup, deleteLineup } from "../services/api";
 
 // [position, x%, y%]  (y = 0 is the attacking end)
 const FORMATIONS = {
-    "4-3-3": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
-    ["CM", 28, 47], ["DM", 50, 55], ["CM", 72, 47], ["LW", 18, 20], ["ST", 50, 12], ["RW", 82, 20]],
-    "4-4-2": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
-    ["LM", 15, 42], ["CM", 38, 48], ["CM", 62, 48], ["RM", 85, 42], ["ST", 35, 16], ["ST", 65, 16]],
-    "4-2-3-1": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
-    ["DM", 35, 55], ["DM", 65, 55], ["LW", 18, 31], ["AM", 50, 33], ["RW", 82, 31], ["ST", 50, 10]],
-    "3-5-2": [["GK", 50, 90], ["CB", 25, 72], ["CB", 50, 75], ["CB", 75, 72], ["LM", 10, 45],
-    ["CM", 30, 48], ["DM", 50, 57], ["CM", 70, 48], ["RM", 90, 45], ["ST", 35, 16], ["ST", 65, 16]],
+    "4-3-3": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
+        ["CM",28,47], ["DM",50,55], ["CM",72,47], ["LW",18,20], ["ST",50,12], ["RW",82,20]],
+    "4-4-2": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
+        ["LM",15,42], ["CM",38,48], ["CM",62,48], ["RM",85,42], ["ST",35,16], ["ST",65,16]],
+    "4-2-3-1": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
+        ["DM",35,55], ["DM",65,55], ["LW",18,31], ["AM",50,33], ["RW",82,31], ["ST",50,10]],
+    "3-5-2": [["GK",50,90], ["CB",25,72], ["CB",50,75], ["CB",75,72], ["LM",10,45],
+        ["CM",30,48], ["DM",50,57], ["CM",70,48], ["RM",90,45], ["ST",35,16], ["ST",65,16]],
 };
-
-const toSpots = (name) => FORMATIONS[name].map(([position, x, y]) => ({ position, x, y }));
-const clamp = (n) => Math.min(92, Math.max(8, n));
 
 // Which player positions can fill each area
 const GROUPS = [
@@ -23,6 +20,9 @@ const GROUPS = [
     ["DM", "CM", "AM", "LM", "RM"],
     ["LW", "RW", "ST", "SS"],
 ];
+
+const toSpots = (name) => FORMATIONS[name].map(([position, x, y]) => ({ position, x, y }));
+const clamp = (n) => Math.min(92, Math.max(8, n));
 
 // Work out a role from where the circle is
 function roleAt(x, y) {
@@ -48,13 +48,10 @@ function LineupBuilder({ teams }) {
     const [formation, setFormation] = useState("4-3-3");
     const [spots, setSpots] = useState(() => toSpots("4-3-3"));
     const [picks, setPicks] = useState({});
-    const [error, setError] = useState("");
-
     const [name, setName] = useState("");
     const [saved, setSaved] = useState([]);
-
+    const [error, setError] = useState("");
     const pitchRef = useRef(null);
-
 
     useEffect(() => {
         if (!teamId) return;
@@ -63,13 +60,6 @@ function LineupBuilder({ teams }) {
         getPlayers(teamId)
             .then((data) => { if (!ignore) setPlayers(data); })
             .catch((err) => { if (!ignore) setError(err.message); });
-
-        return () => { ignore = true; };
-    }, [teamId]);
-
-    useEffect(() => {
-        if (!teamId) return;
-        let ignore = false;
 
         getLineups(teamId)
             .then((data) => { if (!ignore) setSaved(data); })
@@ -80,9 +70,9 @@ function LineupBuilder({ teams }) {
 
     const squad = players.filter((p) => p.teamId === Number(teamId));
 
-    function changeFormation(name) {
-        setFormation(name);
-        setSpots(toSpots(name));
+    function changeFormation(next) {
+        setFormation(next);
+        setSpots(toSpots(next));
     }
 
     function drag(e, index) {
@@ -119,8 +109,16 @@ function LineupBuilder({ teams }) {
             [i, s.playerId ? String(s.playerId) : ""])));
     }
 
+    function handleDelete(lineup) {
+        if (!window.confirm(`Are you sure you want to delete "${lineup.name}"?`)) return;
+
+        deleteLineup(lineup.id)
+            .then(() => setSaved((old) => old.filter((l) => l.id !== lineup.id)))
+            .catch((err) => setError(err.message));
+    }
+
     return (
-        <>
+        <div className="lineup">
             <h1>Lineup Builder</h1>
 
             <div className="controls">
@@ -139,8 +137,8 @@ function LineupBuilder({ teams }) {
                 </select>
 
                 <select value={formation} onChange={(e) => changeFormation(e.target.value)}>
-                    {Object.keys(FORMATIONS).map((name) => (
-                        <option key={name}>{name}</option>
+                    {Object.keys(FORMATIONS).map((f) => (
+                        <option key={f}>{f}</option>
                     ))}
                 </select>
 
@@ -164,13 +162,22 @@ function LineupBuilder({ teams }) {
                     {saved
                         .filter((l) => l.teamId === Number(teamId))
                         .map((l) => (
-                            <button key={l.id} onClick={() => loadLineup(l)}>
-                                Load: {l.name}
-                            </button>
+                            <span key={l.id}>
+                                <button onClick={() => loadLineup(l)}>Load: {l.name}</button>
+                                <button onClick={() => handleDelete(l)} aria-label={`Delete ${l.name}`}>✕</button>
+                            </span>
                         ))}
                 </div>
             )}
+
             <div className="pitch" ref={pitchRef}>
+                <div className="markings">
+                    <div className="halfway" />
+                    <div className="circle" />
+                    <div className="box top" />
+                    <div className="box bottom" />
+                </div>
+
                 {spots.map((spot, index) => {
                     const role = index === 0 ? "GK" : roleAt(spot.x, spot.y);
                     const allowed = GROUPS.find((group) => group.includes(role));
@@ -209,7 +216,7 @@ function LineupBuilder({ teams }) {
                     );
                 })}
             </div>
-        </>
+        </div>
     );
 }
 

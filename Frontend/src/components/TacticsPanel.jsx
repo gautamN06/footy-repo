@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Manager from "./Manager";
 
 function TacticsPanel({ formation, spots, picks, squad, roleAt }) {
     const [text, setText] = useState("");
@@ -34,6 +35,7 @@ function TacticsPanel({ formation, spots, picks, squad, roleAt }) {
 
     return (
         <aside className="tactics">
+            <Manager spots={spots} picks={picks} squad={squad} roleAt={roleAt} />
             <h2>Tactics</h2>
             <button onClick={analyze} disabled={thinking}>
                 {thinking ? "Analyzing..." : "Analyze this shape"}

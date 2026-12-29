@@ -1,4 +1,3 @@
-
 using Backend.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +14,8 @@ public class FootballDbContext : DbContext
 
     public DbSet<Team> Teams => Set<Team>();
 
+    public DbSet<Lineup> Lineups => Set<Lineup>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -28,5 +29,8 @@ public class FootballDbContext : DbContext
         modelBuilder.Entity<Team>()
             .HasIndex(t => t.Name)
             .IsUnique();
+
+        modelBuilder.Entity<Lineup>()
+            .OwnsMany(l => l.Slots, slots => slots.ToJson());
     }
 }

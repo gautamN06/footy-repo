@@ -52,6 +52,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapPlayerEndpoints();
+app.MapLineupEndpoints();
 app.MapTeamEndpoints();
 
 app.Run();

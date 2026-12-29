@@ -35,3 +35,19 @@ export async function searchPlayers(name) {
 
     return response.json();
 }
+
+export async function getLineups(teamId) {
+    const response = await fetch(`${API_BASE_URL}/lineups?teamId=${teamId}`);
+    if (!response.ok) throw new Error("Could not load lineups");
+    return response.json();
+}
+
+export async function saveLineup(lineup) {
+    const response = await fetch(`${API_BASE_URL}/lineups`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lineup),
+    });
+    if (!response.ok) throw new Error("Could not save lineup");
+    return response.json();
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getPlayers } from "../services/api";
+import { getPlayers, getLineups, saveLineup } from "../services/api";
 
 // [position, x%, y%]  (y = 0 is the attacking end)
 const FORMATIONS = {
@@ -49,7 +49,12 @@ function LineupBuilder({ teams }) {
     const [spots, setSpots] = useState(() => toSpots("4-3-3"));
     const [picks, setPicks] = useState({});
     const [error, setError] = useState("");
+
+    const [name, setName] = useState("");
+    const [saved, setSaved] = useState([]);
+
     const pitchRef = useRef(null);
+
 
     useEffect(() => {
         if (!teamId) return;
@@ -57,6 +62,17 @@ function LineupBuilder({ teams }) {
 
         getPlayers(teamId)
             .then((data) => { if (!ignore) setPlayers(data); })
+            .catch((err) => { if (!ignore) setError(err.message); });
+
+        return () => { ignore = true; };
+    }, [teamId]);
+
+    useEffect(() => {
+        if (!teamId) return;
+        let ignore = false;
+
+        getLineups(teamId)
+            .then((data) => { if (!ignore) setSaved(data); })
             .catch((err) => { if (!ignore) setError(err.message); });
 
         return () => { ignore = true; };
@@ -77,6 +93,30 @@ function LineupBuilder({ teams }) {
         const y = clamp(((e.clientY - box.top) / box.height) * 100);
 
         setSpots((old) => old.map((s, i) => (i === index ? { ...s, x, y } : s)));
+    }
+
+    function handleSave() {
+        const slots = spots.map((s, i) => ({
+            playerId: picks[i] ? Number(picks[i]) : null,
+            x: s.x,
+            y: s.y,
+        }));
+
+        saveLineup({ name, formation, teamId: Number(teamId), slots })
+            .then((created) => {
+                setSaved((old) => [created, ...old]);
+                setName("");
+                setError("");
+            })
+            .catch((err) => setError(err.message));
+    }
+
+    function loadLineup(lineup) {
+        setFormation(lineup.formation);
+        setSpots(toSpots(lineup.formation).map((s, i) =>
+            ({ ...s, x: lineup.slots[i].x, y: lineup.slots[i].y })));
+        setPicks(Object.fromEntries(lineup.slots.map((s, i) =>
+            [i, s.playerId ? String(s.playerId) : ""])));
     }
 
     return (
@@ -109,6 +149,27 @@ function LineupBuilder({ teams }) {
 
             {error && <p className="error">{error}</p>}
 
+            {teamId && (
+                <div className="controls" style={{ marginTop: 10 }}>
+                    <input
+                        className="search"
+                        style={{ margin: 0 }}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Lineup name"
+                    />
+                    <button onClick={handleSave} disabled={!name.trim()}>
+                        Save lineup
+                    </button>
+                    {saved
+                        .filter((l) => l.teamId === Number(teamId))
+                        .map((l) => (
+                            <button key={l.id} onClick={() => loadLineup(l)}>
+                                Load: {l.name}
+                            </button>
+                        ))}
+                </div>
+            )}
             <div className="pitch" ref={pitchRef}>
                 {spots.map((spot, index) => {
                     const role = index === 0 ? "GK" : roleAt(spot.x, spot.y);

@@ -21,6 +21,30 @@ namespace Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Backend.Models.Lineup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Formation")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TeamId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Lineups");
+                });
+
             modelBuilder.Entity("Backend.Models.Player", b =>
                 {
                     b.Property<int>("Id")
@@ -82,6 +106,36 @@ namespace Backend.Migrations
                         .IsUnique();
 
                     b.ToTable("Teams");
+                });
+
+            modelBuilder.Entity("Backend.Models.Lineup", b =>
+                {
+                    b.OwnsMany("Backend.Models.LineupSlot", "Slots", b1 =>
+                        {
+                            b1.Property<int>("LineupId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<int?>("PlayerId");
+
+                            b1.Property<double>("X");
+
+                            b1.Property<double>("Y");
+
+                            b1.HasKey("LineupId", "__synthesizedOrdinal");
+
+                            b1.ToTable("Lineups");
+
+                            b1
+                                .ToJson("Slots")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("LineupId");
+                        });
+
+                    b.Navigation("Slots");
                 });
 
             modelBuilder.Entity("Backend.Models.Player", b =>

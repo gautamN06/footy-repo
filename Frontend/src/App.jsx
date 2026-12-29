@@ -4,6 +4,7 @@ import Sidebar from "./components/Sidebar";
 import { getTeams, getPlayers } from "./services/api";
 import PlayerSearch from "./components/PlayerSearch";
 import LineupBuilder from "./components/LineupBuilder";
+import TeamBadge from "./components/TeamBadge";
 
 const POSITION_GROUPS = [
     { label: "Goalkeepers", positions: ["GK"] },
@@ -79,6 +80,7 @@ function App() {
                             <div className="team-list">
                                 {teams.map((team) => (
                                     <div className="team-card" key={team.id}>
+                                        <TeamBadge name={team.name} size={64} />
                                         <h3>{team.name}</h3>
                                         <p>{team.country}</p>
                                         <p>{team.playerCount} players</p>

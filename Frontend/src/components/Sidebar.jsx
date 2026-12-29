@@ -1,3 +1,5 @@
+import TeamBadge from "./TeamBadge";
+
 const VIEWS = [
     { id: "dashboard", label: "Dashboard" },
     { id: "players", label: "Players" },
@@ -33,7 +35,7 @@ function Sidebar({ teams = [], view, onChangeView, onSelectTeam }) {
                             onChangeView("dashboard");
                         }}
                     >
-                        {team.name}
+                        <TeamBadge name={team.name} size={20} /> {team.name}
                     </button>
                 ))}
             </div>

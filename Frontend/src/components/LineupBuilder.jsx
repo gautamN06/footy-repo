@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { getPlayers, getLineups, saveLineup, deleteLineup } from "../services/api";
+import PlayerPhoto from "./PlayerPhoto";
 
 // [position, x%, y%]  (y = 0 is the attacking end)
 const FORMATIONS = {
-    "4-3-3": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
-        ["CM",28,47], ["DM",50,55], ["CM",72,47], ["LW",18,20], ["ST",50,12], ["RW",82,20]],
-    "4-4-2": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
-        ["LM",15,42], ["CM",38,48], ["CM",62,48], ["RM",85,42], ["ST",35,16], ["ST",65,16]],
-    "4-2-3-1": [["GK",50,90], ["LB",15,68], ["CB",38,73], ["CB",62,73], ["RB",85,68],
-        ["DM",35,55], ["DM",65,55], ["LW",18,31], ["AM",50,33], ["RW",82,31], ["ST",50,10]],
-    "3-5-2": [["GK",50,90], ["CB",25,72], ["CB",50,75], ["CB",75,72], ["LM",10,45],
-        ["CM",30,48], ["DM",50,57], ["CM",70,48], ["RM",90,45], ["ST",35,16], ["ST",65,16]],
+    "4-3-3": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
+    ["CM", 28, 47], ["DM", 50, 55], ["CM", 72, 47], ["LW", 18, 20], ["ST", 50, 12], ["RW", 82, 20]],
+    "4-4-2": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
+    ["LM", 15, 42], ["CM", 38, 48], ["CM", 62, 48], ["RM", 85, 42], ["ST", 35, 16], ["ST", 65, 16]],
+    "4-2-3-1": [["GK", 50, 90], ["LB", 15, 68], ["CB", 38, 73], ["CB", 62, 73], ["RB", 85, 68],
+    ["DM", 35, 55], ["DM", 65, 55], ["LW", 18, 31], ["AM", 50, 33], ["RW", 82, 31], ["ST", 50, 10]],
+    "3-5-2": [["GK", 50, 90], ["CB", 25, 72], ["CB", 50, 75], ["CB", 75, 72], ["LM", 10, 45],
+    ["CM", 30, 48], ["DM", 50, 57], ["CM", 70, 48], ["RM", 90, 45], ["ST", 35, 16], ["ST", 65, 16]],
 };
 
 // Which player positions can fill each area
@@ -198,7 +199,13 @@ function LineupBuilder({ teams }) {
                                 onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
                                 onPointerMove={(e) => drag(e, index)}
                             >
-                                {selected?.shirtNumber ?? role}
+                                {selected
+                                    ? <PlayerPhoto
+                                        name={selected.name}
+                                        team={selected.teamName}
+                                        fallback={selected.shirtNumber}
+                                    />
+                                    : role}
                             </div>
 
                             <select

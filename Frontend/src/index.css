@@ -239,3 +239,6 @@ select {
 }
 
 .slot select { background: #000a; border: 0; border-radius: 999px; text-align: center; }
+
+.token { overflow: hidden; }
+.token img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }

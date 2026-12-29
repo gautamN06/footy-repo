@@ -50,6 +50,7 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<FootballDbContext>();
     DbSeeder.Seed(db);
+    DbSeeder.AddMissingPlayers(db);
 }
 
 app.MapPlayerEndpoints();

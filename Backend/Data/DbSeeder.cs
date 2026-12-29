@@ -572,4 +572,33 @@ public static class DbSeeder
         db.Players.AddRange(players);
         db.SaveChanges();
     }
+    public static void AddMissingPlayers(FootballDbContext db)
+{
+    var liverpool = db.Teams.Single(t => t.Name == "Liverpool");
+
+    var squad = new (string Name, string Position, int Age, string Nationality, int Number)[]
+    {
+        ("Harvey Davies", "GK", 23, "England", 95),
+        ("Trey Nyoni", "CM", 19, "England", 42),
+        ("Víctor Muñoz", "LW", 23, "Spain", 23),
+        ("Lewis Koumas", "ST", 21, "Wales", 67),
+        ("Rio Ngumoha", "LW", 18, "England", 73),
+        ("Jayden Danns", "ST", 20, "England", 76),
+    };
+
+    foreach (var p in squad)
+    {
+        if (db.Players.Any(x => x.TeamId == liverpool.Id && x.Name == p.Name))
+            continue;
+
+        db.Players.Add(new Player
+        {
+            Name = p.Name, Position = p.Position, Age = p.Age,
+            Nationality = p.Nationality, ShirtNumber = p.Number,
+            TeamId = liverpool.Id
+        });
+    }
+
+    db.SaveChanges();
+}
 }

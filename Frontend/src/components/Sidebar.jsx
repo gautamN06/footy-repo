@@ -31,8 +31,7 @@ function Sidebar({ teams = [], view, onChangeView, onSelectTeam }) {
                         className="sidebar-item"
                         key={team.id}
                         onClick={() => {
-                            onSelectTeam(team);
-                            onChangeView("dashboard");
+                            onSelectTeam(team)
                         }}
                     >
                         <TeamBadge name={team.name} size={20} /> {team.name}

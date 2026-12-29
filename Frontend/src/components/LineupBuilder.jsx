@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getPlayers, getLineups, saveLineup, deleteLineup } from "../services/api";
+import TacticsPanel from "./TacticsPanel";
 
 // [position, x%, y%]  (y = 0 is the attacking end)
 const FORMATIONS = {
@@ -117,6 +118,7 @@ function LineupBuilder({ teams }) {
             .catch((err) => setError(err.message));
     }
 
+
     return (
         <div className="lineup">
             <h1>Lineup Builder</h1>
@@ -220,6 +222,7 @@ function LineupBuilder({ teams }) {
                     );
                 })}
             </div>
+            <TacticsPanel formation={formation} spots={spots} picks={picks} squad={squad} roleAt={roleAt} />
         </div>
     );
 }

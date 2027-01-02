@@ -60,6 +60,40 @@ func main() {
 		}
 	}
 
+	// Download the lineups, which include nicknames
+	lineResp, err := http.Get("https://raw.githubusercontent.com/statsbomb/open-data/master/data/lineups/3869685.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer lineResp.Body.Close()
+
+	var teams []struct {
+		Lineup []struct {
+			Name     string `json:"player_name"`
+			Nickname string `json:"player_nickname"`
+		} `json:"lineup"`
+	}
+	if err := json.NewDecoder(lineResp.Body).Decode(&teams); err != nil {
+		log.Fatal(err)
+	}
+
+	// A map: full name -> nickname
+	nicknames := map[string]string{}
+	for _, t := range teams {
+		for _, p := range t.Lineup {
+			if p.Nickname != "" {
+				nicknames[p.Name] = p.Nickname
+			}
+		}
+	}
+
+	// Swap the names in our events
+	for i := range events {
+		if nick, ok := nicknames[events[i].Player.Name]; ok {
+			events[i].Player.Name = nick
+		}
+	}
+
 	out, err := json.Marshal(events)
 	if err != nil {
 		log.Fatal(err)

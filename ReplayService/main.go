@@ -14,6 +14,11 @@ type Named struct {
 	Name string `json:"name"`
 }
 
+type Shot struct {
+	Outcome Named `json:"outcome"`
+}
+
+
 type Event struct {
 	Index    int       `json:"index"`
 	Minute   int       `json:"minute"`
@@ -22,6 +27,8 @@ type Event struct {
 	Team     Named     `json:"team"`
 	Player   Named     `json:"player"`
 	Location []float64 `json:"location"`
+	Period   int       `json:"period"`
+	Shot     *Shot     `json:"shot"`
 }
 
 func main() {
@@ -44,5 +51,12 @@ func main() {
 	for _, e := range events[:10] {
 		fmt.Printf("%02d:%02d %-12s %-20s %s %v\n",
 			e.Minute, e.Second, e.Type.Name, e.Team.Name, e.Player.Name, e.Location)
+	}
+
+	fmt.Println("--- shots ---")
+	for _, e := range events {
+		if e.Type.Name == "Shot" && e.Shot.Outcome.Name == "Goal" {
+			fmt.Println(e.Period, e.Minute, e.Player.Name)
+		}
 	}
 }

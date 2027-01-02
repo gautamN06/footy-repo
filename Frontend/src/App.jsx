@@ -7,6 +7,7 @@ import TeamBadge from "./components/TeamBadge";
 import TeamPage from "./components/TeamPage";
 import { getTeams } from "./services/api";
 import Schedule from "./components/Schedule";
+import Replay from "./components/Replay";
 
 function App() {
     const [teams, setTeams] = useState([]);
@@ -42,6 +43,7 @@ function App() {
                 <main className="main-content">
                     {view === "dashboard" && (
                         <>
+                            <Replay />
                             <h1>Footy Dashboard</h1>
                             <p>Your football squad management workspace.</p>
 

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 )
 
 const url = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3869685.json"
@@ -17,7 +18,6 @@ type Named struct {
 type Shot struct {
 	Outcome Named `json:"outcome"`
 }
-
 
 type Event struct {
 	Index    int       `json:"index"`
@@ -59,4 +59,13 @@ func main() {
 			fmt.Println(e.Period, e.Minute, e.Player.Name)
 		}
 	}
+
+	out, err := json.Marshal(events)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.WriteFile("match.json", out, 0644); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("saved match.json")
 }

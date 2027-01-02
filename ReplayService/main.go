@@ -1,0 +1,48 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+)
+
+const url = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3869685.json"
+
+// Only the fields we need; Go ignores the rest.
+type Named struct {
+	Name string `json:"name"`
+}
+
+type Event struct {
+	Index    int       `json:"index"`
+	Minute   int       `json:"minute"`
+	Second   int       `json:"second"`
+	Type     Named     `json:"type"`
+	Team     Named     `json:"team"`
+	Player   Named     `json:"player"`
+	Location []float64 `json:"location"`
+}
+
+func main() {
+	resp, err := http.Get(url)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		log.Fatalf("download failed: %s", resp.Status)
+	}
+
+	var events []Event
+	if err := json.NewDecoder(resp.Body).Decode(&events); err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("events:", len(events))
+	for _, e := range events[:10] {
+		fmt.Printf("%02d:%02d %-12s %-20s %s %v\n",
+			e.Minute, e.Second, e.Type.Name, e.Team.Name, e.Player.Name, e.Location)
+	}
+}
